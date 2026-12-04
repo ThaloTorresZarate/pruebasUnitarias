@@ -12,7 +12,15 @@ public class RegistroHabitacionService {
     }
     public String registrar(String habitacion, String cliente,
                             LocalDate fechaReserva) {
+        if (estaVacio(habitacion) || estaVacio(cliente) || fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         return null;
+
     }
+    private boolean estaVacio(String valor) {
+        return valor == null || valor.isBlank();
+    }
+
 
 }
