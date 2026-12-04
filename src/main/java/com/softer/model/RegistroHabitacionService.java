@@ -8,6 +8,7 @@ public class RegistroHabitacionService {
     static final String MSG_CLIENTE = "Recuerde que el nombre del cliente debe "
             + "contener al menos cuatro caracteres";
     static final String MSG_FECHA = "Debe ingresar una fecha valida";
+    static final String MSG_EXITO = "El registro ha sido exitoso";
 
 
     private final ProveedorFecha proveedorFecha;
@@ -33,7 +34,9 @@ public class RegistroHabitacionService {
             return MSG_FECHA;
         }
 
-        return null;
+        repositorio.guardar(new Reserva(habitacion, cliente, fechaReserva));
+        return MSG_EXITO;
+
     }
     private boolean estaVacio(String valor) {
         return valor == null || valor.isBlank();
