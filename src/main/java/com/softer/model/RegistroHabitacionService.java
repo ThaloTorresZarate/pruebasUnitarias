@@ -5,6 +5,10 @@ import java.time.LocalDate;
 public class RegistroHabitacionService {
     static final String MSG_REQUERIDOS = "Debe ingresar los datos requeridos";
     static final String MSG_HABITACION = "Ingrese una habitación válida";
+    static final String MSG_CLIENTE = "Recuerde que el nombre del cliente debe "
+            + "contener al menos cuatro caracteres";
+
+
     private final ProveedorFecha proveedorFecha;
     private final ReservaRepositorio repositorio;
     public RegistroHabitacionService(ProveedorFecha proveedorFecha,
@@ -19,6 +23,10 @@ public class RegistroHabitacionService {
         }
         if (!habitacion.matches("[1-3][0-9]{2}")) {
             return MSG_HABITACION;
+        }
+        long letras = cliente.chars().filter(Character::isLetter).count();
+        if (letras < 4) {
+            return MSG_CLIENTE;
         }
         return null;
     }
