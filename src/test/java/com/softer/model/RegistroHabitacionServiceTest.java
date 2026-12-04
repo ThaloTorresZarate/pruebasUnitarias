@@ -7,6 +7,8 @@ import org.mockito.Mock;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -43,6 +45,15 @@ public class RegistroHabitacionServiceTest {
         String mensaje = servicio.registrar("101", "Ana", HOY.plusDays(1));
         assertEquals("Recuerde que el nombre del cliente debe contener "
                 + "al menos cuatro caracteres", mensaje);
+        verifyNoInteractions(repositorio);
+    }
+
+    @Test
+    @DisplayName("T4: Fecha no mayor a la actual muestra mensaje de fecha")
+    void shouldShowInvalidDateMessageWhenDateIsNotAfterToday() {
+        when(proveedorFecha.hoy()).thenReturn(HOY);
+        String mensaje = servicio.registrar("101", "Maria", HOY);
+        assertEquals("Debe ingresar una fecha valida", mensaje);
         verifyNoInteractions(repositorio);
     }
 
