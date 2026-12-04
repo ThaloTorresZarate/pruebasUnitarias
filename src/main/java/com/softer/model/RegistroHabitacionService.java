@@ -3,6 +3,8 @@ package com.softer.model;
 import java.time.LocalDate;
 
 public class RegistroHabitacionService {
+    static final String MSG_REQUERIDOS = "Debe ingresar los datos requeridos";
+    static final String MSG_HABITACION = "Ingrese una habitación válida";
     private final ProveedorFecha proveedorFecha;
     private final ReservaRepositorio repositorio;
     public RegistroHabitacionService(ProveedorFecha proveedorFecha,
@@ -13,10 +15,10 @@ public class RegistroHabitacionService {
     public String registrar(String habitacion, String cliente,
                             LocalDate fechaReserva) {
         if (estaVacio(habitacion) || estaVacio(cliente) || fechaReserva == null) {
-            return "Debe ingresar los datos requeridos";
+            return MSG_REQUERIDOS;
         }
         if (!habitacion.matches("[1-3][0-9]{2}")) {
-            return "Ingrese una habitación válida";
+            return MSG_HABITACION;
         }
         return null;
     }
