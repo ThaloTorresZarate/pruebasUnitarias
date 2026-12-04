@@ -3,12 +3,10 @@ package com.softer.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 
 public class RegistroHabitacionServiceTest {
@@ -28,5 +26,14 @@ public class RegistroHabitacionServiceTest {
         String mensaje = servicio.registrar("", "Maria", HOY.plusDays(1));
         assertEquals("Debe ingresar los datos requeridos", mensaje);
     }
+
+    @Test
+    @DisplayName("T2: Habitacion invalida muestra mensaje de habitacion valida")
+    void shouldShowInvalidRoomMessageWhenRoomIsInvalid() {
+        String mensaje = servicio.registrar("400", "Maria", HOY.plusDays(1));
+        assertEquals("Ingrese una habitación válida", mensaje);
+        verifyNoInteractions(repositorio);
+    }
+
 
 }
