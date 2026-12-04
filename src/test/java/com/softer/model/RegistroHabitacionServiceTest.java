@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.any;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -55,6 +57,15 @@ public class RegistroHabitacionServiceTest {
         String mensaje = servicio.registrar("101", "Maria", HOY);
         assertEquals("Debe ingresar una fecha valida", mensaje);
         verifyNoInteractions(repositorio);
+    }
+
+    @Test
+    @DisplayName("T5: Datos validos guardan la reserva y muestran exito")
+    void shouldRegisterReservationWhenDataIsValid() {
+        when(proveedorFecha.hoy()).thenReturn(HOY);
+        String mensaje = servicio.registrar("101", "Maria", HOY.plusDays(1));
+        assertEquals("El registro ha sido exitoso", mensaje);
+        verify(repositorio).guardar(any(Reserva.class));
     }
 
 
