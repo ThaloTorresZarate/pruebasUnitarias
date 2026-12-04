@@ -37,5 +37,14 @@ public class RegistroHabitacionServiceTest {
         verifyNoInteractions(repositorio);
     }
 
+    @Test
+    @DisplayName("T3: Nombre con menos de 4 letras muestra mensaje de nombre")
+    void shouldShowInvalidNameMessageWhenNameHasLessThanFourLetters() {
+        String mensaje = servicio.registrar("101", "Ana", HOY.plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener "
+                + "al menos cuatro caracteres", mensaje);
+        verifyNoInteractions(repositorio);
+    }
+
 
 }
