@@ -7,8 +7,10 @@ import org.mockito.Mock;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verifyNoInteractions;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-
+@ExtendWith(MockitoExtension.class)
 public class RegistroHabitacionServiceTest {
     private static final LocalDate HOY = LocalDate.of(2026, 12, 4);
     @Mock
