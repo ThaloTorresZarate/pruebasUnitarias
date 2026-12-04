@@ -7,6 +7,7 @@ public class RegistroHabitacionService {
     static final String MSG_HABITACION = "Ingrese una habitación válida";
     static final String MSG_CLIENTE = "Recuerde que el nombre del cliente debe "
             + "contener al menos cuatro caracteres";
+    static final String MSG_FECHA = "Debe ingresar una fecha valida";
 
 
     private final ProveedorFecha proveedorFecha;
@@ -28,6 +29,10 @@ public class RegistroHabitacionService {
         if (letras < 4) {
             return MSG_CLIENTE;
         }
+        if (!fechaReserva.isAfter(proveedorFecha.hoy())) {
+            return MSG_FECHA;
+        }
+
         return null;
     }
     private boolean estaVacio(String valor) {
